@@ -1,14 +1,39 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = [
-    'strapi::logger',
-    'strapi::errors',
-    'strapi::security',
-    'strapi::cors',
-    'strapi::poweredBy',
-    'strapi::query',
-    'strapi::body',
-    'strapi::session',
-    'strapi::favicon',
-    'strapi::public',
+module.exports = [
+    "strapi::errors",
+    {
+        name: "strapi::security",
+        config: {
+            contentSecurityPolicy: {
+                useDefaults: true,
+                directives: {
+                    "connect-src": ["'self'", "https:"],
+                    "img-src": [
+                        "'self'",
+                        "data:",
+                        "blob:",
+                        "dl.airtable.com",
+                        "memeburn.s3.us-east-1.amazonaws.com",
+                        "d393bihxdnepv7.cloudfront.net" // change here
+                    ],
+                    "media-src": [
+                        "'self'",
+                        "data:",
+                        "blob:",
+                        "dl.airtable.com",
+                        "memeburn.s3.us-east-1.amazonaws.com",
+                        "d393bihxdnepv7.cloudfront.net" // change here
+                    ],
+                    upgradeInsecureRequests: null,
+                },
+            },
+        },
+    },
+    "strapi::cors",
+    "strapi::poweredBy",
+    "strapi::logger",
+    "strapi::query",
+    "strapi::body",
+    "strapi::session",
+    "strapi::favicon",
+    "strapi::public",
 ];
